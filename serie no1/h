@@ -1,0 +1,34 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+public class ex1pt2{
+         public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n;
+        System.out.print("Saisissez un entier n : ");
+        while (true) {
+            try {
+                n = scanner.nextInt();
+
+                if (n <= 0) {
+                    System.out.println("Valeur non valide. Veuillez saisir un entier positif.");
+                } else {
+                    break;
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Valeur non valide. Veuillez saisir un entier.");
+                scanner.next(); 
+            }
+        }
+        long somme = 0;
+
+        for (int i = 1; i <= n; i++) {
+            somme += i;
+        }
+
+        System.out.println("La somme des " + n + " premiers entiers est : ");
+        System.out.println(somme);
+    }
+        
+    
+
+}
